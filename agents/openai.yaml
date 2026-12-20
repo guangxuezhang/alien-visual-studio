@@ -1,0 +1,4 @@
+interface:
+  display_name: "外星人操作台"
+  short_description: "检索外星人物料库，拆解对标视频或用产品创作强视觉带货短剧"
+  default_prompt: "用 $alien-visual-studio 先查案例，再给出有来源的创作方向。"

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.bin
+*.mp4
+*.mov
+*.env
