@@ -23,8 +23,9 @@ def dp(raw,enc):
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*args):return None
 def remote(path,token=None):
- if token is None:token=dp((root/'reader.bin').read_bytes(),False).decode()
- req=urllib.request.Request(API+path,headers={'User-Agent':'GuangLibrary','Accept':'application/vnd.github.raw+json','Authorization':'Bearer '+token})
+ headers={'User-Agent':'GuangLibrary','Accept':'application/vnd.github.raw+json'}
+ if token:headers['Authorization']='Bearer '+token
+ req=urllib.request.Request(API+path,headers=headers)
  with urllib.request.build_opener(NoRedirect).open(req,timeout=20) as r:data=r.read(16*1024*1024+1)
  if len(data)>16*1024*1024:raise ValueError('size')
  return data

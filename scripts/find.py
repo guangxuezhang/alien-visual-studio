@@ -9,7 +9,7 @@ p.add_argument('--shot')
 p.add_argument('--script',action='store_true')
 args=p.parse_args()
 bundle=Path(__file__).resolve().parents[1]/'library'
-if args.sync and (lib.root/'reader.bin').exists():
+if args.sync:
  try:lib.sync()
  except Exception:print('未更新，使用本地缓存',file=sys.stderr)
 base=lib.root if lib.index()['version']>=lib.index(bundle)['version'] else bundle
